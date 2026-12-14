@@ -11,7 +11,7 @@
 # ==============================================================================
 
 if {![info exists FOUNDRY_PATH]} {
-    set FOUNDRY_PATH [expr {[info exists env(FOUNDRY_PATH)] ? $env(FOUNDRY_PATH) : "/home/cadence/install/FOUNDRY/digital/90nm/dig"}]
+    set FOUNDRY_PATH [expr {[info exists env(FOUNDRY_PATH)] ? $env(FOUNDRY_PATH) : "/path/to/pdk/90nm/dig"}]
 }
 
 if {![info exists SLOW_LIB] || $SLOW_LIB eq ""} {

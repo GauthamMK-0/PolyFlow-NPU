@@ -1,18 +1,19 @@
 # Build and simulation artifacts
 *.vvp
 *.vcd
+*.fsdb
 *.log
+*.log[0-9]*
+*.logv
+*.logv[0-9]*
+*.cmd
+*.cmd[0-9]*
 *.dat
 *.info
 obj_dir/
 
-# Cadence simulation & synthesis artifacts
-output/*
-!output/
-!output/**/
-!output/*.v
-!output/*.vg
-!output/*netlist*
+# Cadence / EDA simulation, synthesis, and PnR artifacts
+output/
 xcelium.d/
 waves.shm/
 .simvision/
@@ -24,6 +25,35 @@ innovus*.cmd*
 innovus*.log*
 flex*.log
 pvsUI*.log
+*.enc
+*.enc.dat/
+*.def
+*.sdf
+*.spef
+*.gds
+*.oas
+*.db
+*.tarpt*
+*.mtarpt
+
+# Proprietary PDK / foundry library files (never track)
+*.lib
+*.lef
+*.CapTbl
+*.captable
+*.qrc
+*.tf
+
+# Generated netlists and raw EDA reports (keep folder structure via .gitkeep)
+models/**/netlist/*
+!models/**/netlist/.gitkeep
+models/**/reports/*.rpt
+models/**/reports/**/*.rpt
+*_netlist.v
+*_netlist.vg
+*_netlist.sdc
+*_netlist.sdf
+*.vg
 
 *.o
 *.d
@@ -39,7 +69,7 @@ __pycache__/
 *$py.class
 .pytest_cache/
 
-# Local reference and working files
+# Local private workspace (synced separately via private repo)
 local/
 
 # TeX source files and intermediate figure build artifacts
@@ -49,27 +79,3 @@ local/
 *.dot
 *.aux
 *.out
-
-# Ensure gate-level and PnR netlists, SDC, and SDF files are tracked in git
-!**/netlist/
-!**/netlist/**
-!*netlist*
-!**/*netlist*
-!*.vg
-!**/*.vg
-!*_netlist.*
-!**/*_netlist.*
-!*_cts.v
-!**/*_cts.v
-!*_postroute.v
-!**/*_postroute.v
-!*_placed.v
-!**/*_placed.v
-!*_route.v
-!**/*_route.v
-!*_pnr.v
-!**/*_pnr.v
-!**/outputs/*.v
-!**/outputs/*.vg
-!*.sdc
-!*.sdf

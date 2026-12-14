@@ -10,7 +10,8 @@
 
 # ---> ONLY EDIT THESE 4 PATHS/NAMES <---
 set DESIGN_NAME  "dfs_top"                              ;# Top Verilog module name
-set LEF_FILES    "/home/cadence/install/FOUNDRY/digital/90nm/dig/lef/gsclib090_translated.lef"
+set _FOUNDRY_DIR [expr {[info exists env(FOUNDRY_PATH)] ? $env(FOUNDRY_PATH) : "/path/to/pdk/90nm/dig"}]
+set LEF_FILES    "${_FOUNDRY_DIR}/lef/gsclib090_translated.lef"
 
 # Scale resolution: 4x4, 8x8, 16x16
 set SCALE [expr {[info exists env(SCALE)] ? $env(SCALE) : "4x4"}]
@@ -25,7 +26,7 @@ set STOP_AT_CTS  0
 set MULTI_CPU [expr {[info exists env(PNR_CPUS)] ? $env(PNR_CPUS) : 4}]
 catch { setMultiCpuUsage -localCpu $MULTI_CPU -keepLicense true }
 
-set FOUNDRY_PATH [expr {[info exists env(FOUNDRY_PATH)] ? $env(FOUNDRY_PATH) : "/home/cadence/install/FOUNDRY/digital/90nm/dig"}]
+set FOUNDRY_PATH [expr {[info exists env(FOUNDRY_PATH)] ? $env(FOUNDRY_PATH) : "/path/to/pdk/90nm/dig"}]
 
 # Output directories partitioned by scale
 set DB_DIR "db/${SCALE}"

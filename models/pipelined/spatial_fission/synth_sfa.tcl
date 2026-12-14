@@ -23,7 +23,8 @@ puts "=================================================================="
 
 # --- Design & Path Configurations ---
 set_db use_scan_seqs_for_non_dft false
-set_db init_lib_search_path {/home/cadence/install/FOUNDRY/digital/90nm/dig/lib/}
+set FOUNDRY_PATH [expr {[info exists env(FOUNDRY_PATH)] ? $env(FOUNDRY_PATH) : "/path/to/pdk/90nm/dig"}]
+set_db init_lib_search_path [list "${FOUNDRY_PATH}/lib/"]
 
 # Target design directory
 set_db init_hdl_search_path {./rtl}
